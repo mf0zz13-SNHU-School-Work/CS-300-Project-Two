@@ -15,7 +15,7 @@ This console application reads an academic course catalog from a comma-separated
 ## Files
 
 - [ABCU Advising Program.cpp](./ABCU%20Advising%20Program/ABCU%20Advising%20Program.cpp) — parser, course model, binary search tree, and menu
-- [CS 300 ABCU Advising Program Input.csv](./ABCU%20Advising%20Program/CS%20300%20ABCU_Advising_Program_Input.csv) — eight-course sample catalog
+- [CS 300 ABCU_Advising_Program_Input.csv](./ABCU%20Advising%20Program/CS%20300%20ABCU_Advising_Program_Input.csv) — eight-course sample catalog
 - [ABCU Advising Program.sln](./ABCU%20Advising%20Program/ABCU%20Advising%20Program.sln) — Visual Studio solution
 
 ## Build and run
@@ -27,7 +27,7 @@ The project targets the Visual Studio v143 toolset and Windows 10 SDK.
 3. Start the console program.
 4. Choose menu option 1 and enter the path to the included CSV file before printing or searching.
 
-This documentation is based on source inspection. No fresh compile or runtime result is claimed.
+The Visual Studio project has not been rebuilt for this README. The same source compiles under GCC 13, where loading the sample catalog, printing it, and looking up a course all gave the expected results.
 
 ## Data-structure behavior
 
@@ -38,6 +38,8 @@ Insertion and search cost O(h), where h is the tree height. In-order traversal c
 - The parser is designed for the supplied simple comma-separated layout. It does not implement quoted-field handling or general CSV rules.
 - Its structural check only counts delimiters; it does not cross-check prerequisite identifiers against the loaded catalog.
 - A failed search returns without a dedicated “not found” message.
+- The last course is skipped if the file does not end with a line break. The supplied file does.
+- Typing a letter at the numeric menu makes the menu repeat endlessly.
 - There is no automated test suite or portable build configuration outside the Visual Studio project.
 - Generated Visual Studio files and build outputs are tracked.
 
